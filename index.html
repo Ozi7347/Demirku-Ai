@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="DEMİRKUŞ AI — kişisel yapay zekâ asistanı">
+<link rel="manifest" href="manifest.webmanifest">
+<title>DEMİRKUŞ AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151e;--panel2:#171d28;--gold:#e2b65b;--gold2:#f5d58a;--muted:#9aa4b4;--line:#2a303c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#332817 0%,#11131a 35%,var(--bg) 72%);color:#f5f5f5;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:18px 2px 16px;border-bottom:1px solid var(--line)}
+.logo{width:48px;height:48px;border:1px solid #9b793a;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#292219,#10131a);color:var(--gold2);font-size:25px;box-shadow:0 0 24px #c18d3030}
+.brand{font-weight:850;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+.status{margin-left:auto;border:1px solid #315541;color:#9be0ae;background:#102219;border-radius:20px;padding:6px 9px;font-size:11px}
+main{flex:1;display:flex;flex-direction:column;padding:24px 0 18px}
+.hero{text-align:center;padding:22px 12px 20px}.orb{width:94px;height:94px;border-radius:50%;margin:0 auto 17px;display:grid;place-items:center;font-size:45px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#68502a,#1c1a18 60%,#0c0e13);border:1px solid #b78a3f;box-shadow:0 0 0 8px #c99b3410,0 0 42px #d4a13b30}
+h1{font-size:25px;margin:0 0 8px;letter-spacing:.4px}.hero p{margin:0;color:var(--muted);line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 18px}
+.tile{background:linear-gradient(145deg,#171d28,#10141c);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:#f5f5f5;min-height:78px}
+.tile b{display:block;margin-top:8px;font-size:13px}.tile small{color:var(--muted);font-size:11px}.tile .ico{font-size:20px;color:var(--gold2)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px}
+.msg{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.45;font-size:14px;white-space:pre-wrap}
+.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:#4b391e;border:1px solid #88662e;border-bottom-right-radius:5px}
+.note{color:var(--muted);font-size:11px;text-align:center;margin:0 0 12px}
+.composer{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#090b10 20%);padding:12px 0 calc(14px + env(safe-area-inset-bottom));}
+.entry{display:flex;align-items:center;gap:8px;background:#151a24;border:1px solid #343b49;border-radius:18px;padding:7px}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font:15px inherit;padding:10px}
+.action{width:42px;height:42px;border:1px solid #65502d;border-radius:13px;background:#2b2418;color:var(--gold2);font-size:18px}
+.send{background:linear-gradient(135deg,#e9c574,#b8832d);color:#16120b;border:0;font-weight:900}
+footer{text-align:center;color:#697384;font-size:10px;padding:0 0 14px}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+@media(min-width:600px){.app{padding-left:28px;padding-right:28px}.hero{padding-top:34px}.quick{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">🦅</div><div><div class="brand">DEMİR<span>KUŞ</span> AI</div><div class="sub">KİŞİSEL YAPAY ZEKÂ ASİSTANI</div></div><div class="status">● DEMO</div></header>
+<main>
+<section class="hero"><div class="orb">🦅</div><h1>Merhaba Osman</h1><p>Ben DEMİRKUŞ AI. Nasıl yardımcı olabilirim?</p></section>
+<section class="quick">
+<button class="tile" data-prompt="Bugünkü işlerimi planlamama yardım et."><span class="ico">✦</span><b>Günlük plan</b><small>İşlerini düzenle</small></button>
+<button class="tile" data-prompt="Kamera güvenlik sistemi için teklif hazırlamama yardım et."><span class="ico">◉</span><b>Kamera sistemleri</b><small>Teklif ve teknik destek</small></button>
+<button class="tile" data-prompt="Elektrik ve elektronik konusunda bana yardımcı ol."><span class="ico">ϟ</span><b>Teknik yardım</b><small>Elektrik & elektronik</small></button>
+<button class="tile" data-prompt="Bana yeni iş fikirleri öner."><span class="ico">✧</span><b>Fikir üret</b><small>Yeni fikirler keşfet</small></button>
+</section>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot">DEMİRKUŞ AI arayüz prototipine hoş geldin. Mesaj yazabilir veya mikrofon düğmesini deneyebilirsin.</div></div>
+<p class="note">Bu sürüm arayüz demosudur; henüz gerçek yapay zekâ sunucusuna bağlı değildir.</p>
+</main>
+<div class="composer"><div class="entry"><button class="action" id="mic" aria-label="Sesle yaz">🎙</button><input id="message" placeholder="DEMİRKUŞ AI'a bir şey sor..." autocomplete="off"><button class="action send" id="send" aria-label="Gönder">➤</button></div></div>
+<footer>DEMİRKUŞ AI · iPhone için web prototipi</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('message');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function send(text=input.value.trim()){if(!text)return;add(text,'user');input.value='';setTimeout(()=>add('Mesajını aldım. Bu prototip şu anda arayüz denemesi yapıyor; gerçek yapay zekâ yanıtları için güvenli bir sunucu/API bağlantısı kurulması gerekiyor.','bot'),350);}
+document.getElementById('send').addEventListener('click',()=>send());
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send();}));
+document.getElementById('mic').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){add('Bu tarayıcı sesle yazmayı desteklemiyor. iPhone’da Safari ile tekrar deneyebilirsin.','bot');return;}
+ const rec=new SR();rec.lang='tr-TR';rec.interimResults=false;rec.onresult=e=>{input.value=e.results[0][0].transcript;};rec.onerror=()=>add('Mikrofon kullanılamadı. Tarayıcı mikrofon iznini kontrol et.','bot');rec.start();
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
