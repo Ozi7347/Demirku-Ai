@@ -38,7 +38,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid
 </head>
 <body>
 <div class="app">
-<header><div class="logo">🦅</div><div><div class="brand">DEMİR<span>KUŞ</span> AI</div><div class="sub">KİŞİSEL YAPAY ZEKÂ ASİSTANI</div></div><div class="status">● DEMO</div></header>
+<header><div class="logo">🦅</div><div><div class="brand">DEMİR<span>KUŞ</span> AI</div><div class="sub">KİŞİSEL YAPAY ZEKÂ ASİSTANI</div></div><div class="status" id="status">● BAĞLANTI BEKLİYOR</div></header>
 <main>
 <section class="hero"><div class="orb">🦅</div><h1>Merhaba Osman</h1><p>Ben DEMİRKUŞ AI. Nasıl yardımcı olabilirim?</p></section>
 <section class="quick">
@@ -48,15 +48,30 @@ button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid
 <button class="tile" data-prompt="Bana yeni iş fikirleri öner."><span class="ico">✧</span><b>Fikir üret</b><small>Yeni fikirler keşfet</small></button>
 </section>
 <div class="chat" id="chat" aria-live="polite"><div class="msg bot">DEMİRKUŞ AI arayüz prototipine hoş geldin. Mesaj yazabilir veya mikrofon düğmesini deneyebilirsin.</div></div>
-<p class="note">Bu sürüm arayüz demosudur; henüz gerçek yapay zekâ sunucusuna bağlı değildir.</p>
+<p class="note">Gerçek AI bağlantısı için Vercel ortam ayarlarının tamamlanması gerekir.</p>
 </main>
 <div class="composer"><div class="entry"><button class="action" id="mic" aria-label="Sesle yaz">🎙</button><input id="message" placeholder="DEMİRKUŞ AI'a bir şey sor..." autocomplete="off"><button class="action send" id="send" aria-label="Gönder">➤</button></div></div>
 <footer>DEMİRKUŞ AI · iPhone için web prototipi</footer>
 </div>
 <script>
 const chat=document.getElementById('chat'), input=document.getElementById('message');
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function send(text=input.value.trim()){if(!text)return;add(text,'user');input.value='';setTimeout(()=>add('Mesajını aldım. Bu prototip şu anda arayüz denemesi yapıyor; gerçek yapay zekâ yanıtları için güvenli bir sunucu/API bağlantısı kurulması gerekiyor.','bot'),350);}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d;}
+let appPassword = "";
+const statusEl = document.getElementById('status');
+async function send(text=input.value.trim()){
+ if(!text || send.busy)return;
+ if(!appPassword){appPassword=window.prompt('DEMİRKUŞ AI erişim şifrenizi girin:')||'';if(!appPassword){add('Devam etmek için erişim şifresi gerekiyor.','bot');return;}}
+ add(text,'user');input.value='';send.busy=true;
+ const wait=add('Yanıt hazırlanıyor…','bot');
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-app-password':appPassword},body:JSON.stringify({message:text})});
+  const data=await response.json();
+  if(response.status===401){appPassword='';wait.textContent='Erişim şifresi hatalı. Yeniden mesaj göndererek tekrar deneyebilirsin.';}
+  else if(!response.ok){wait.textContent=data.error||'Bir hata oluştu.';}
+  else{wait.textContent=data.answer;statusEl.textContent='● AI BAĞLI';}
+ }catch(error){wait.textContent='Sunucuya ulaşılamadı. Yayınlama ve bağlantı ayarlarını kontrol et.';}
+ finally{send.busy=false;}
+}
 document.getElementById('send').addEventListener('click',()=>send());
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send();}));
